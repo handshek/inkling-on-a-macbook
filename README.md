@@ -5,9 +5,7 @@ laptop: a base Apple M5 MacBook with a 10-core GPU and 32 GB of memory.
 
 ## What this is
 
-I am new to machine learning and I work alone. I did not write this code by hand. I directed
-AI coding agents (Claude) to build the benchmarks and take the measurements, and I chose the
-questions. I am learning the concepts from the notes the agents wrote for me along the way.
+I'm pretty new to machine learning. Built with Claude.
 
 This repo is a short summary. The working repo is private because it contains the prompts of
 an app I am building and test data I cannot redistribute. Every number here is copied from a
