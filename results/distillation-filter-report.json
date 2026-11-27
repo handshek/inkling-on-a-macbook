@@ -1,0 +1,129 @@
+{
+ "raw_files": [
+  "finetune/data/raw/teacher-nothink.jsonl"
+ ],
+ "answers_seen": 5595,
+ "kept": 3814,
+ "rejected": 1781,
+ "keep_rate": 0.682,
+ "train": 3621,
+ "valid": 193,
+ "reasons": {
+  "unchanged_over_cap": 402,
+  "concise_not_shorter": 387,
+  "hinglish_rewritten": 318,
+  "lost:name": 284,
+  "benchmark_length_off": 228,
+  "paragraphs_changed": 129,
+  "added_paragraphs": 116,
+  "lost:number": 93,
+  "too_long": 93,
+  "reply_invented": 53,
+  "added_sentence": 43,
+  "content_drift": 42,
+  "lost:url": 29,
+  "question_answered": 25,
+  "lost:name,number": 20,
+  "lost:code": 18,
+  "postamble": 15,
+  "added_markdown:bullets": 15,
+  "script_changed": 14,
+  "confident_dropped_courtesy": 14,
+  "preamble": 10,
+  "untrimmed": 9,
+  "leaked_markup": 9,
+  "duplicate": 8,
+  "mostly_new_words": 7,
+  "assistant_voice": 7,
+  "repeated_sentence": 6,
+  "too_short": 5,
+  "lost:name,url": 4,
+  "lost:code,name": 4,
+  "lost:number,url": 4,
+  "lost:path": 3,
+  "lost:code,url": 1,
+  "lost:name,path": 1,
+  "lost:number,path,url": 1
+ },
+ "per_mode": {
+  "confident": {
+   "seen": 616,
+   "rejected": 157,
+   "kept": 459,
+   "keep_rate": 0.745
+  },
+  "quick": {
+   "seen": 1781,
+   "rejected": 474,
+   "kept": 1307,
+   "keep_rate": 0.734
+  },
+  "casual": {
+   "seen": 676,
+   "kept": 517,
+   "rejected": 159,
+   "keep_rate": 0.765
+  },
+  "reply": {
+   "seen": 1250,
+   "rejected": 337,
+   "kept": 913,
+   "keep_rate": 0.73
+  },
+  "concise": {
+   "seen": 621,
+   "rejected": 464,
+   "kept": 157,
+   "keep_rate": 0.253
+  },
+  "professional": {
+   "seen": 651,
+   "kept": 461,
+   "rejected": 190,
+   "keep_rate": 0.708
+  }
+ },
+ "per_source": {
+  "databricks/databricks-dolly-15k": {
+   "seen": 330,
+   "kept": 228,
+   "rejected": 102,
+   "keep_rate": 0.691
+  },
+  "Tuxifan/UbuntuIRC": {
+   "seen": 1824,
+   "kept": 1372,
+   "rejected": 452,
+   "keep_rate": 0.752
+  },
+  "HuggingFaceH4/stack-exchange-preferences": {
+   "seen": 1663,
+   "kept": 1212,
+   "rejected": 451,
+   "keep_rate": 0.729
+  },
+  "LLM-PBE/enron-email": {
+   "seen": 982,
+   "kept": 656,
+   "rejected": 326,
+   "keep_rate": 0.668
+  },
+  "festvox/cmu_hinglish_dog": {
+   "seen": 626,
+   "kept": 233,
+   "rejected": 393,
+   "keep_rate": 0.372
+  },
+  "deepset/prompt-injections": {
+   "seen": 170,
+   "kept": 113,
+   "rejected": 57,
+   "keep_rate": 0.665
+  }
+ },
+ "teachers": {
+  "Inkling-2-Mini-oQ4e-mtp@nothink": 5595
+ },
+ "contains_fake_rows": false,
+ "eval_texts_checked": 143
+}
