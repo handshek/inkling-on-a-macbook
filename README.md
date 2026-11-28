@@ -129,21 +129,21 @@ untrained 4-bit Qwen3.5-2B runs at 104 tok/s on this Mac.
 
 Status:
 
-- **Inputs:** 5,000 human-written texts from openly licensed public datasets, made messier by
-  rules in code (typos, missing capitals, chat shorthand). No text written by Claude or OpenAI models,
-  and nothing from the 117-item benchmark, which stays held out.
-- **Teacher data:** 5,595 rewrite requests answered by local Inkling with thinking off, 0
-  errors, in 110.6 minutes.
-- **Filter:** an automatic rule filter kept 3,814 (68.2%) and rejected 1,781. That leaves 3,621
-  for training and 193 for validation. The filter catches lost names and numbers, added
-  commentary and wrong lengths. It cannot judge style. Concise mode kept only 157 of 621.
-  Counts: [`results/distillation-filter-report.json`](results/distillation-filter-report.json).
-- **Training:** in progress. The first short timing runs on the Mac died with "Insufficient
-  Memory", including retries with gradient checkpointing and with batch size 1.
+- **Data:** 4,757 rewrites by local Inkling (thinking off) of human-written texts from openly
+  licensed datasets: chat, forum posts, emails, tweets, Reddit stories, student essays and news.
+  No text written by Claude or OpenAI models, and nothing from the held-out benchmark.
+- **Training:** LoRA on the Mac. It first died with "Insufficient Memory". The cause was a slow
+  per-token fallback for Qwen3.5's linear-attention layers. A chunked version plus gradient
+  checkpointing brought it to 3.4 s per step and about 7 GB.
+- **v0 (600 steps):** usable as-is on **58%** of the benchmark, up from 47% for the untrained
+  model. Inkling itself gets 88%. Training twice as long (v1) did not help: it overfit.
+- **What v0 gets wrong:** it ignores five of the app's styles (warm, playful, flirty, blunt,
+  witty) and cannot draft a reply from nothing. It had never seen a single example of either.
+  Testing it in a small local web page is how that showed up.
+- **v2 (in progress):** 1,748 new Inkling examples for exactly those gaps, filtered down to
+  1,126, plus a cleaned v0 set. Training next.
 
-**Results: coming.** There is no trained model and no quality score for a student yet.
-
-Model: [Hugging Face link]
+Model (v0, MLX 4-bit): [bunee/rephrase-qwen3.5-2b-v0-mlx-4bit](https://huggingface.co/bunee/rephrase-qwen3.5-2b-v0-mlx-4bit)
 
 ## What I learned
 
@@ -161,17 +161,19 @@ Model: [Hugging Face link]
 - **The prompt a model trains on must be the prompt it serves on.** A two-token mismatch in a
   chat template would have taught the student to think out loud. Nothing crashed. A
   three-line token comparison found it.
+- **Use the model yourself.** A 58% score hid that whole styles were never trained. Five minutes
+  in a test page showed it.
 - **Write down what did not work.** Most of the speed work was "this did not help on Apple
   Silicon, and here is why".
 
 ## What I would do with competition compute
 
-1. Finish the distillation: train the Qwen3.5-2B student on the 3,814 kept rewrites on a GPU
-   with enough memory, then score it on the held-out 117-item benchmark against its teacher.
-2. Try what the Mac cannot: a bigger student, and a full fine-tune instead of LoRA, compared
-   on the same benchmark.
-3. Regenerate teacher data with thinking on for the modes where the data is weak (Concise,
-   Reply) and see whether the student improves.
+1. Try what the Mac cannot: bigger students (4B, 9B) and a full fine-tune instead of LoRA,
+   scored on the same held-out benchmark against the teacher.
+2. Better teacher data for the hard styles: thinking on, and real human lines (back-translated
+   into plain text) for flirty and witty.
+3. Train Inkling itself to plan briefly before long creative work, which cut a 16-minute
+   generation to 5 with a prompt alone.
 4. Publish the models and the recipe, with the failures written down the same way as the wins.
 
 ## License
