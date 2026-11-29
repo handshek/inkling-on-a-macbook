@@ -21,7 +21,7 @@ are in [`results/`](results/).
 | How fast can a 26B mixture-of-experts model run on a base MacBook? | 1.9× faster than where I started, with speculative decoding (26.8 → 48.3 tok/s). Memory bandwidth sets the ceiling. | [Speed](#making-inkling-2-mini-fast-on-a-base-m5) |
 | Is local Inkling good enough to power a writing app? | Yes for rewrites: sendable as-is 87% of the time vs 74% for the app's current hosted model. Weaker on replies. | [Benchmark](#a-writing-benchmark-for-a-rewriting-app) |
 | Can a 2B model learn the task from Inkling, on a laptop? | Partly: the first version was usable as-is 58% of the time vs the teacher's 88%. Fixing, facts and safety are reliable; tone changes are not, and I know why. | [Distillation](#distilling-inkling-into-a-2b-student) |
-| What would a reward for "good generated art" look like? | A first scorer: render the page, check the brief, measure the picture. In progress. | [Creative coding](#creative-coding-samples) |
+| Can generated art be scored automatically, as a reward for training? | Yes, roughly: picking the best of 4 by an automatic score lifts the average from 0.53 to 0.85, and the picks match the eye after one round of fixing a reward hack. | [Art reward](#a-reward-for-generated-art) |
 
 ## Making Inkling 2 Mini fast on a base M5
 
@@ -124,6 +124,50 @@ writing working code. The city and koi shown above come from a rerun at medium t
 with no cap, which took 16 to 17 minutes and about 22,800 tokens each. The larger hosted
 models I compared it with finished all five in a few minutes. My verdict at the time: usable
 for simple pieces, unreliable for hard ones.
+
+## A reward for generated art
+
+The first step toward training Inkling to make art: a score that needs no human and no AI judge,
+so it can serve as the reward in reinforcement learning.
+
+**Setup.** 8 briefs (event and Swiss-style posters, 1-bit and 4-colour dither, watercolour,
+ink wash, flow field, Bauhaus grid). Inkling (thinking off) wrote 4 versions of each, 32 pages,
+about 2 minutes each. Headless Chrome renders every page at 1200×800.
+
+**The score** has a gate and two parts:
+- **Gate:** the page loads, throws no JavaScript error, fetches nothing external, and is not blank.
+- **Brief:** posters must show every required phrase, fit the frame, and have no text boxes
+  overlapping (measured from the page's layout). The 1-bit dither must really be 2 colours,
+  the 4-colour dither about 4. Pictures must not print paragraphs of text.
+- **Look:** not mostly empty background, real detail but not noise.
+
+**Results.**
+
+| | one random version | best of 4 by the score |
+|---|---:|---:|
+| Mean score (0–1) | 0.53 | **0.85** |
+| Briefs with a usable page | – | **7 of 8** |
+
+13 of the 32 pages were unusable: 10 blank, 4 crashed on code that had `...` where code should
+be, and 5 printed Inkling's own planning notes onto the page ("code block, nothing else.
+Design plan: …"). Ink wash failed all 4 times.
+
+Picked by the score:
+
+![Best of 4 by the automatic score](images/art-best-of-4.jpg)
+
+Rejected by the score (text over the date; planning notes printed on the page; blank):
+
+![Rejected by the score](images/art-rejected.jpg)
+
+**The reward got gamed once, as rewards do.** The first version picked a watercolour that was
+mostly Inkling's planning text, because a wall of text scores high on "detail". A rule that
+pictures must not carry prose fixed it, and every pick then matched what I would choose by
+eye. Known gap: the overlap check misses text running into a rule line (the Swiss poster).
+
+**What this sets up.** Leaked planning, `...` placeholders and blank canvases are exactly the
+failures a reinforcement-learning run with this reward would push down. That is the first
+experiment for competition compute.
 
 ## Distilling Inkling into a 2B student
 
