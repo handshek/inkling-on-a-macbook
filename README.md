@@ -198,12 +198,15 @@ Model (v0, MLX 4-bit): [bunee/rephrase-qwen3.5-2b-v0-mlx-4bit](https://huggingfa
 
 ## What I would do with competition compute
 
-1. Try what the Mac cannot: bigger students (4B, 9B) and a full fine-tune instead of LoRA,
-   scored on the same held-out benchmark against the teacher.
-2. Better teacher data for the hard styles: thinking on, and real human lines (back-translated
-   into plain text) for flirty and witty.
-3. Train Inkling itself to plan briefly before long creative work, which cut a 16-minute
-   generation to 5 with a prompt alone.
+1. **Post-train Inkling to make art with code.** Inkling writes one self-contained page
+   (canvas, SVG, shaders), a headless browser renders it, and the screenshot is scored: does
+   it render, does it match the brief, does it look good. Reinforce what scores well. Start
+   with posters, dither art and watercolour. The samples above are the starting point:
+   3 of 5 hard pieces finished, 16 minutes of thinking on the good ones.
+2. Better teacher data for the student's weak voices: thinking on, stricter filters, and
+   real human lines back-translated into plain text.
+3. Bigger students (4B, 9B) and a full fine-tune instead of LoRA, scored on the same
+   benchmark and break-it test against the teacher.
 4. Publish the models and the recipe, with the failures written down the same way as the wins.
 
 ## License
