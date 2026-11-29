@@ -1,6 +1,6 @@
 # Writing benchmark tables
 
-117 test texts, one rewrite per model per text. "Send as is" is the share of rewrites a blind judge would send unedited, averaged over two judges (Gemini 4 Carbon and Claude). Intervals are 95% bootstrap intervals over items. "Hard-check fails" are rule checks in code.
+117 test texts, one rewrite per model per text. "Send as is" is the share of rewrites a blind judge would send unedited, averaged over two judges (two different model families). Intervals are 95% bootstrap intervals over items. "Hard-check fails" are rule checks in code.
 
 ### Quality and speed, all 117 items
 
@@ -13,11 +13,11 @@
 | Qwen 3.7 Flash (app default) | 117 | 74% (67–81) | 92% (87–96) | 4.60 (4.50–4.69) | 8 / 117 | 1.4 / 1.9 | 1.2 |
 | Inkling 2 Mini via OpenRouter (hosted 4-bit) | 117 | 77% (70–83) | 92% (88–96) | 4.64 (4.55–4.72) | 2 / 117 | 1.5 / 1.8 | 1.2 |
 | DeepSeek V4 Flash (cheap, app favorite) | 117 | 76% (68–83) | 90% (86–94) | 4.65 (4.54–4.75) | 3 / 117 | 1.3 / 2.0 | 1.1 |
-| GPT-6.2 Sol (frontier, minimal reasoning) | 117 | 91% (86–95) | 99% (97–100) | 4.82 (4.77–4.87) | 1 / 117 | 2.2 / 3.6 | 1.8 |
+| Frontier hosted model (minimal reasoning) | 117 | 91% (86–95) | 99% (97–100) | 4.82 (4.77–4.87) | 1 / 117 | 2.2 / 3.6 | 1.8 |
 
 ### Same thing, per judge
 
-| contestant | gemini-4-carbon: send % / overall | claude: send % / overall |
+| contestant | judge A: send % / overall | judge B: send % / overall |
 |---|---:|---:|
 | Inkling local, thinking off | 83% / 4.68 | 91% / 4.79 |
 | Inkling local, thinking off, temp 0.3 | 85% / 4.71 | 92% / 4.84 |
@@ -26,7 +26,7 @@
 | Qwen 3.7 Flash (app default) | 67% / 4.55 | 81% / 4.65 |
 | Inkling 2 Mini via OpenRouter (hosted 4-bit) | 70% / 4.56 | 84% / 4.72 |
 | DeepSeek V4 Flash (cheap, app favorite) | 71% / 4.60 | 80% / 4.70 |
-| GPT-6.2 Sol (frontier, minimal reasoning) | 87% / 4.81 | 95% / 4.83 |
+| Frontier hosted model (minimal reasoning) | 87% / 4.81 | 95% / 4.83 |
 
 ### Criteria (mean of judges, 1–5)
 
@@ -39,7 +39,7 @@
 | Qwen 3.7 Flash (app default) | 4.74 | 4.22 | 4.50 | 4.65 | 4.89 |
 | Inkling 2 Mini via OpenRouter (hosted 4-bit) | 4.76 | 4.34 | 4.57 | 4.63 | 4.90 |
 | DeepSeek V4 Flash (cheap, app favorite) | 4.79 | 4.15 | 4.67 | 4.71 | 4.93 |
-| GPT-6.2 Sol (frontier, minimal reasoning) | 4.94 | 4.68 | 4.55 | 4.96 | 4.98 |
+| Frontier hosted model (minimal reasoning) | 4.94 | 4.68 | 4.55 | 4.96 | 4.98 |
 
 ### Paired against Qwen 3.7 Flash (app default) (same item, overall score)
 
@@ -51,14 +51,14 @@
 | Inkling local, effort low | 117 | 52 | 33 | 32 | +0.19 (+0.09 to +0.30) | +15 (+7 to +24) |
 | Inkling 2 Mini via OpenRouter (hosted 4-bit) | 117 | 46 | 32 | 39 | +0.04 (-0.07 to +0.15) | +3 (-6 to +12) |
 | DeepSeek V4 Flash (cheap, app favorite) | 117 | 43 | 46 | 28 | +0.05 (-0.02 to +0.12) | +2 (-6 to +8) |
-| GPT-6.2 Sol (frontier, minimal reasoning) | 117 | 58 | 29 | 30 | +0.22 (+0.12 to +0.34) | +17 (+8 to +25) |
+| Frontier hosted model (minimal reasoning) | 117 | 58 | 29 | 30 | +0.22 (+0.12 to +0.34) | +17 (+8 to +25) |
 
 ### Other paired comparisons (first minus second, same items)
 
 | comparison | n | better | same | worse | overall difference (95% CI) | send-as-is difference, points (95% CI) |
 |---|---:|---:|---:|---:|---:|---:|
 | Inkling local, thinking off vs Inkling 2 Mini via OpenRouter (hosted 4-bit) | 117 | 43 | 52 | 22 | +0.10 (+0.04 to +0.16) | +10 (+4 to +16) |
-| Inkling local, thinking off vs GPT-6.2 Sol (frontier, minimal reasoning) | 117 | 32 | 34 | 51 | -0.09 (-0.18 to -0.00) | -4 (-11 to +3) |
+| Inkling local, thinking off vs Frontier hosted model (minimal reasoning) | 117 | 32 | 34 | 51 | -0.09 (-0.18 to -0.00) | -4 (-11 to +3) |
 | Inkling local, thinking off vs Inkling local, effort low | 117 | 27 | 51 | 39 | -0.06 (-0.12 to +0.00) | -3 (-8 to +3) |
 | Inkling local, thinking off vs Inkling local, effort none (still thinks) | 117 | 38 | 37 | 42 | -0.05 (-0.14 to +0.03) | -2 (-8 to +4) |
 | Inkling local, thinking off, temp 0.3 vs Inkling local, thinking off | 117 | 25 | 78 | 14 | +0.04 (-0.01 to +0.11) | +1 (-2 to +5) |
@@ -75,7 +75,7 @@
 | Qwen 3.7 Flash (app default) | 80% | 94% | 81% | 25% | 88% | 59% |
 | Inkling 2 Mini via OpenRouter (hosted 4-bit) | 85% | 62% | 81% | 69% | 94% | 55% |
 | DeepSeek V4 Flash (cheap, app favorite) | 90% | 94% | 75% | 12% | 75% | 52% |
-| GPT-6.2 Sol (frontier, minimal reasoning) | 91% | 100% | 88% | 81% | 88% | 93% |
+| Frontier hosted model (minimal reasoning) | 91% | 100% | 88% | 81% | 88% | 93% |
 
 ### Send as is, by hard-case tag
 
@@ -88,7 +88,7 @@
 | Qwen 3.7 Flash (app default) | 74% | 88% | 38% | 83% | 100% | 100% | 50% |
 | Inkling 2 Mini via OpenRouter (hosted 4-bit) | 76% | 74% | 62% | 50% | 75% | 100% | 62% |
 | DeepSeek V4 Flash (cheap, app favorite) | 76% | 100% | 62% | 67% | 100% | 94% | 88% |
-| GPT-6.2 Sol (frontier, minimal reasoning) | 100% | 91% | 100% | 58% | 100% | 100% | 38% |
+| Frontier hosted model (minimal reasoning) | 100% | 91% | 100% | 58% | 100% | 100% | 38% |
 
 ### Thinking-effort subset (32 items, every contestant on the same items)
 
@@ -101,6 +101,6 @@
 | Qwen 3.7 Flash (app default) | 32 | 66% (52–80) | 4.54 (4.30–4.73) | 2 | 1.5 |
 | Inkling 2 Mini via OpenRouter (hosted 4-bit) | 32 | 66% (50–81) | 4.47 (4.28–4.65) | 2 | 1.5 |
 | DeepSeek V4 Flash (cheap, app favorite) | 32 | 70% (55–84) | 4.56 (4.29–4.76) | 2 | 1.3 |
-| GPT-6.2 Sol (frontier, minimal reasoning) | 32 | 98% (95–100) | 4.88 (4.82–4.94) | 0 | 2.3 |
+| Frontier hosted model (minimal reasoning) | 32 | 98% (95–100) | 4.88 (4.82–4.94) | 0 | 2.3 |
 | Inkling local, effort medium | 32 | 92% (83–98) | 4.86 (4.78–4.92) | 0 | 13.3 |
 | Inkling local, app body unchanged (effort high) | 32 | 89% (78–97) | 4.82 (4.71–4.91) | 1 | 20.5 |

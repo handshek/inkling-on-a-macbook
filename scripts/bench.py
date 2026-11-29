@@ -1,4 +1,4 @@
-"""Speed-measurement client for any OpenAI-compatible local server.
+"""Speed-measurement client for any local server with the standard /v1/chat/completions API.
 
 What it times (all on the client, with a monotonic clock, so every engine is
 measured the same way):
@@ -55,7 +55,7 @@ def run_once(base_url: str, model: str, prompt: dict, *, temperature: float,
         "stream_options": {"include_usage": True},
     }
     # Sampler settings Thinking Machines / Unsloth recommend (top-k off, min-p off).
-    # llama-server and mlx-lm read these; LM Studio's OpenAI endpoint also accepts top_k.
+    # llama-server and mlx-lm read these; LM Studio's endpoint also accepts top_k.
     body.update({"top_k": 0, "min_p": 0.0})
     if extra:
         body.update(extra)
