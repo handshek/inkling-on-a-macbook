@@ -169,7 +169,8 @@ Status:
 - The two-judge "send as is" score was not re-run for v2, since the judge budget was spent.
   The blind side-by-side was read by Claude.
 
-Model (v0, MLX 4-bit): [bunee/rephrase-qwen3.5-2b-v0-mlx-4bit](https://huggingface.co/bunee/rephrase-qwen3.5-2b-v0-mlx-4bit). v2 upload pending.
+Model (v2, MLX 4-bit): [bunee/rephrase-qwen3.5-2b-v2-mlx-4bit](https://huggingface.co/bunee/rephrase-qwen3.5-2b-v2-mlx-4bit).
+The older v0 is at [bunee/rephrase-qwen3.5-2b-v0-mlx-4bit](https://huggingface.co/bunee/rephrase-qwen3.5-2b-v0-mlx-4bit).
 
 ## What I learned
 
