@@ -1,22 +1,29 @@
 # Inkling on a MacBook
 
-Notes and results from a few days of running Thinking Machines' **Inkling 2 Mini** on one
-laptop: a base Apple M5 MacBook with a 10-core GPU and 32 GB of memory.
+Experiments with Thinking Machines' **Inkling 2 Mini** on one laptop (a base Apple M5, 10-core
+GPU, 32 GB): how fast it can run locally, how good it is at a real task, and whether a 2B model
+can learn that task from it.
 
-## What this is
+## About
 
-I'm pretty new to machine learning. Built with Claude.
+I'm an aspiring ML researcher, pretty new to the field, working alone. Built with Claude.
 
-This repo is a short summary. The working repo is private because it contains the prompts of
-an app I am building and test data I cannot redistribute. Every number here is copied from a
-results file in that repo, and the main tables are in [`results/`](results/).
+What I care about: **post-training and distillation** (getting a big model's skill into a
+small one that runs on a laptop), and **honest evaluation** (measuring the thing that matters,
+and writing down when a number hides a failure).
 
-What exists so far:
+The working repo is private because it holds the prompts of an app I am building and test data
+I cannot redistribute. Every number here is copied from a results file there; the main tables
+are in [`results/`](results/).
 
-1. Inkling 2 Mini running about twice as fast on this Mac as where I started.
-2. A writing benchmark that asks whether local Inkling is good enough for my rewriting app.
-3. A few creative-coding samples written by Inkling.
-4. A distillation of Inkling into a 2B model that runs in about 0.4 s per rewrite, with its tests and its failures.
+## Questions and short answers
+
+| Question | Short answer | Section |
+|---|---|---|
+| How fast can a 26B mixture-of-experts model run on a base MacBook? | 1.9× faster than where I started, with speculative decoding (26.8 → 48.3 tok/s). Memory bandwidth sets the ceiling. | [Speed](#making-inkling-2-mini-fast-on-a-base-m5) |
+| Is local Inkling good enough to power a writing app? | Yes for rewrites: sendable as-is 87% of the time vs 74% for the app's current hosted model. Weaker on replies. | [Benchmark](#a-writing-benchmark-for-a-rewriting-app) |
+| Can a 2B model learn the task from Inkling, on a laptop? | Partly: the first version was usable as-is 58% of the time vs the teacher's 88%. Fixing, facts and safety are reliable; tone changes are not, and I know why. | [Distillation](#distilling-inkling-into-a-2b-student) |
+| What would a reward for "good generated art" look like? | A first scorer: render the page, check the brief, measure the picture. In progress. | [Creative coding](#creative-coding-samples) |
 
 ## Making Inkling 2 Mini fast on a base M5
 
@@ -172,7 +179,7 @@ Status:
 Model (v2, MLX 4-bit): [bunee/rephrase-qwen3.5-2b-v2-mlx-4bit](https://huggingface.co/bunee/rephrase-qwen3.5-2b-v2-mlx-4bit).
 The older v0 is at [bunee/rephrase-qwen3.5-2b-v0-mlx-4bit](https://huggingface.co/bunee/rephrase-qwen3.5-2b-v0-mlx-4bit).
 
-## What I learned
+## Lessons on method
 
 - **Work out the ceiling first.** Memory bandwidth sets a speed limit, and knowing it in the
   first hour saved time on things that could not work.
@@ -197,7 +204,7 @@ The older v0 is at [bunee/rephrase-qwen3.5-2b-v0-mlx-4bit](https://huggingface.c
 - **Write down what did not work.** Most of the speed work was "this did not help on Apple
   Silicon, and here is why".
 
-## What I would do with competition compute
+## Next experiments (with competition compute)
 
 1. **Post-train Inkling to make art with code.** Inkling writes one self-contained page
    (canvas, SVG, shaders), a headless browser renders it, and the screenshot is scored: does
